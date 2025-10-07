@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@100;200;300;400;500;600;700&display=swap');
+@import url("https://use.typekit.net/ckk5grs.css");
+
+@import "tailwindcss";
+
+@theme {
+  --font-plex: "IBM Plex Mono", monospace;
+  --font-brand: "austin-pen", sans-serif;
+
+    --color-beige: #767676;
+    --color-dark: #5E5A5A;
+}
+
+
+body{
+    background-color: black;
+}
