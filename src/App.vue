@@ -13,7 +13,7 @@ const cardVisible = ref(false)
 
 // justér frit
 const MAX_SCALE = 3
-const SHIFT_FACTOR = 0.3
+const SHIFT_FACTOR = 0.6
 const SMOOTHNESS = 0.14
 const SHOW_AT = 0.03 // hvornår boksen begynder at være synlig (0..1)
 
@@ -121,11 +121,11 @@ onBeforeUnmount(() => {
 
   <section ref="sectionEl" class="h-[260vh]">
     <div class="sticky top-1/3 h-[60vh]">
-      <div class="relative w-2/3 mx-auto h-full">
+      <div class="relative w-3/4 mx-auto h-full">
         <img
           ref="imgEl"
           class="block w-full origin-top"
-          src="/rock.webp"
+          src="/Rock.png"
           alt="Stone"
           :style="{
             transform: `translate3d(0, ${imgTranslateY}px, 0) scale(${imgScale})`,
