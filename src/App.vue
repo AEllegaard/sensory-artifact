@@ -211,7 +211,7 @@ A thermal printer produces small paper traces of the current state <br> a physic
     <div :style="{ height: spacerH + 'px' }"></div>
   </section>
 
-  <div class="h-[1000vh]"></div>
+  <div class="h-[200vh]"></div>
 </template>
 
 <style scoped></style>
