@@ -1,8 +1,10 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 
 const sectionEl = ref(null)
 const imgEl = ref(null)
+const cardEl = ref(null) // ← ref til den hvide boks
+const spacerH = ref(0) // ← dynamisk afstand under den sticky del
 
 const imgScale = ref(1)
 const imgTranslateY = ref(0)
@@ -12,7 +14,6 @@ const cardVisible = ref(false)
 // justér frit
 const MAX_SCALE = 3
 const SHIFT_FACTOR = 0.3
-const CARD_MAX_H = 1100
 const SMOOTHNESS = 0.14
 const SHOW_AT = 0.03 // hvornår boksen begynder at være synlig (0..1)
 
@@ -32,6 +33,18 @@ function measureBase() {
   baseH = imgEl.value.clientHeight || 0
 }
 
+// mål kortets højde og sæt spacer, så siden kan scrolle hele vejen
+function updateSpacer() {
+  const card = cardEl.value
+  const sec = sectionEl.value
+  if (!card || !sec) return
+  const vh = window.innerHeight
+  const stickyVisibleH = vh * 0.6 // fordi din sticky container er h-[60vh]
+  // hvor meget af kortet der stikker ud over den synlige sticky højde
+  const needed = Math.max(card.scrollHeight - stickyVisibleH, 0)
+  spacerH.value = needed
+}
+
 function recalc() {
   const el = sectionEl.value
   if (!el) return
@@ -40,6 +53,7 @@ function recalc() {
   end = start + el.offsetHeight - vh
   measureBase()
   onScroll()
+  updateSpacer()
 }
 
 function onScroll() {
@@ -71,9 +85,11 @@ function tick(now = performance.now()) {
   tickId = requestAnimationFrame(tick)
 }
 
-onMounted(() => {
-  const init = () => {
+onMounted(async () => {
+  const init = async () => {
     measureBase()
+    await nextTick()
+    updateSpacer()
     recalc()
     last = performance.now()
     tick()
@@ -81,12 +97,18 @@ onMounted(() => {
   if (imgEl.value?.complete) init()
   else imgEl.value?.addEventListener('load', init, { once: true })
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', recalc)
+  window.addEventListener('resize', () => {
+    recalc()
+    updateSpacer()
+  })
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('resize', recalc)
+  window.removeEventListener('resize', () => {
+    recalc()
+    updateSpacer()
+  })
   if (tickId) cancelAnimationFrame(tickId)
 })
 </script>
@@ -94,8 +116,7 @@ onBeforeUnmount(() => {
 <template>
   <h1 class="text-beige font-brand text-4xl text-center mt-60">Sensory Artefact</h1>
   <p class="text-beige font-plex text-center text-xs px-10">
-    Signals surround us. Sensory Artefact stands as a relic that decodes the moment. With five
-    senses it listens to the world and gives feeling a form you can hold.
+    A relic that senses its surroundings and translates what it feels.
   </p>
 
   <section ref="sectionEl" class="h-[260vh]">
@@ -113,44 +134,71 @@ onBeforeUnmount(() => {
           }"
         />
 
+        <!-- den hvide boks: ingen height eller maxHeight, den følger indholdet -->
         <div
-          class="absolute left-1/2 top-[10%] z-10 w-[24rem] pointer-events-none shadow origin-top"
+          ref="cardEl"
+          class="absolute left-1/2 top-[10%] z-10 w-[24rem] shadow origin-top"
           :style="{
-            height: `${CARD_MAX_H}px`,
             transform: `translateX(-50%) scaleY(${cardScaleY}) translateZ(0)`,
             willChange: 'transform',
-            overflow: 'hidden',
             backgroundColor: cardScaleY ? 'white' : 'transparent',
+            opacity: cardVisible ? 1 : 0,
           }"
         >
           <p class="text-center mt-8">-----------------------------------------</p>
           <h1 class="font-plex text-center text-dark mt-8 px-4">
-            A <em>relic</em> with five senses feels the world and decodes what it feels. It is a
-            witness that externalizes inner noise, turns passing moments into tangible traces, and
-            asks what it means to feel for a nonhuman thing and for us.
+            It listens to light, sound, humidity, air quality, and temperature. <br /><br />
+            turning data into small printed traces.
           </h1>
           <p class="text-center mt-8">-----------------------------------------</p>
 
           <h1 class="font-plex text-center text-dark mt-8 px-4">
-            What does constant input do to us when we never translate it into meaning?
+            It asks what it means to feel for a nonhuman thing, and how we understand emotion when
+            it is expressed by a machine.
           </h1>
           <p class="text-center mt-8">-----------------------------------------</p>
           <h1 class="font-plex text-center text-dark mt-8 px-4">
-            Perception without reflection becomes anxiety and forgetting.
+            The artefact externalizes sensory input that we often ignore subtle changes in the room,
+            quiet movements of air, the invisible layers of the environment we inhabit. <br /><br />
+            By giving these sensations a physical form, the work reflects on our relationship to
+            technology, our constant flow of input, and the human need to find meaning in what we
+            sense.
           </h1>
           <p class="text-center mt-8">-----------------------------------------</p>
-          <h1 class="font-plex text-center text-dark mt-8 px-4">
-            A relic with five senses maps light sound touch motion and temperature to simple
-            emotional states and decodes them into traces.
+          <p class="text-center">-----------------------------------------</p>
+          <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">
+            Process · Materials · Intent
           </h1>
           <p class="text-center mt-8">-----------------------------------------</p>
-          <h1 class="font-plex text-center text-dark mt-8 px-4">
-            You approach. The relic notices. A decoded trace appears. You hold a trace of your
-            impact.
+          <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Body</h1>
+          <h1 class="font-plex text-center text-dark px-4">
+            Foam, carved by hand and coated with megafiller to form a rock like surface.
           </h1>
+          <p class="text-center mt-8">-----------------------------------------</p>
+          <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Podium</h1>
+          <h1 class="font-plex text-center text-dark px-4">
+            Wood construction. <br />
+            Purpose: to hold and present the artefact.
+          </h1>
+          <p class="text-center mt-8">-----------------------------------------</p>
+          <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Electronics</h1>
+          <h1 class="font-plex text-center text-dark px-4">
+ Arduino microcontroller. <br> Sensors read light, sound, humidity, air quality, and temperature.          </h1>
+          <p class="text-center mt-8">-----------------------------------------</p>
+          <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Mapping</h1>
+          <h1 class="font-plex text-center text-dark px-4">
+ Sensor data is simplified into readable “states” that reflect the local environment. </h1>
+          <p class="text-center mt-8">-----------------------------------------</p>
+          <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Output</h1>
+          <h1 class="font-plex text-center text-dark px-4">
+A thermal printer produces small paper traces of the current state <br> a physical record you can take with you. </h1>
+          <p class="text-center mt-8">-----------------------------------------</p>
+          <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Intent</h1>
+          <h1 class="font-plex text-center text-dark px-4">
+ To turn ambient sensory input into tangible feedback, making perception visible and shareable.</h1>
           <p class="text-center mt-8">-----------------------------------------</p>
 
-          <p class="text-dark font-plex text-center text-xs mt-10">
+          <p class="text-dark font-plex text-center text-xs mt-10 mb-10">
             Sine Munch: munchsine@gmail.com <br />
             Sebastian Worrell: sebastianworrell@gmail.com <br />
             Anna Ellegaard: annaeskytte@gmail.com
@@ -158,9 +206,12 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
+
+    <!-- usynlig spacer som gør siden lang nok til at scrolle forbi hele kortet -->
+    <div :style="{ height: spacerH + 'px' }"></div>
   </section>
 
-  <div class="h-[100vh]"></div>
+  <div class="h-[1000vh]"></div>
 </template>
 
 <style scoped></style>
