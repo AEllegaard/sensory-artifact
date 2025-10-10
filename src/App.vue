@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
 <template>
   <h1 class="text-beige font-brand text-4xl text-center mt-60">Sensory Artefact</h1>
   <p class="text-beige font-plex text-center text-xs px-10">
-    A relic that senses its surroundings and translates what it feels.
+    A relic that senses its surroundings and transcribes what it feels.
   </p>
 
   <section ref="sectionEl" class="h-[260vh]">
@@ -147,22 +147,7 @@ onBeforeUnmount(() => {
         >
           <p class="text-center mt-8">-----------------------------------------</p>
           <h1 class="font-plex text-center text-dark mt-8 px-4">
-            It listens to light, sound, humidity, air quality, and temperature. <br /><br />
-            turning data into small printed traces.
-          </h1>
-          <p class="text-center mt-8">-----------------------------------------</p>
-
-          <h1 class="font-plex text-center text-dark mt-8 px-4">
-            It asks what it means to feel for a nonhuman thing, and how we understand emotion when
-            it is expressed by a machine.
-          </h1>
-          <p class="text-center mt-8">-----------------------------------------</p>
-          <h1 class="font-plex text-center text-dark mt-8 px-4">
-            The artefact externalizes sensory input that we often ignore subtle changes in the room,
-            quiet movements of air, the invisible layers of the environment we inhabit. <br /><br />
-            By giving these sensations a physical form, the work reflects on our relationship to
-            technology, our constant flow of input, and the human need to find meaning in what we
-            sense.
+            A relic with five senses/sensors feels the space it inhabits and decodes its experience. It acts as a primordial witness, diligently recording the collective happening, asking us in turn if consciousness can be deduced to raw information.
           </h1>
           <p class="text-center mt-8">-----------------------------------------</p>
           <p class="text-center">-----------------------------------------</p>
@@ -172,30 +157,31 @@ onBeforeUnmount(() => {
           <p class="text-center mt-8">-----------------------------------------</p>
           <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Body</h1>
           <h1 class="font-plex text-center text-dark px-4">
-            Foam, carved by hand and coated with megafiller to form a rock like surface.
-          </h1>
+ Foam, carved by hand and coated with megafiller to form a rock-like surface. Painted, ink washed and 
+dry brushed.          </h1>
           <p class="text-center mt-8">-----------------------------------------</p>
           <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Podium</h1>
           <h1 class="font-plex text-center text-dark px-4">
-            Wood construction. <br />
-            Purpose: to hold and present the artefact.
+             Wood and lasercut construction. <br> To display the relic in a 
+conceptual space.
           </h1>
           <p class="text-center mt-8">-----------------------------------------</p>
           <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Electronics</h1>
           <h1 class="font-plex text-center text-dark px-4">
- Arduino microcontroller. <br> Sensors read light, sound, humidity, air quality, and temperature.          </h1>
+ Arduino microcontroller. <br> Sensors read light, sound, humidity, air quality, and temperature.  
+          </h1>
           <p class="text-center mt-8">-----------------------------------------</p>
           <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Mapping</h1>
           <h1 class="font-plex text-center text-dark px-4">
- Sensor data is simplified into readable “states” that reflect the local environment. </h1>
+ Sensor data is simplified into readable symbols that reflect the local environment.</h1>
           <p class="text-center mt-8">-----------------------------------------</p>
           <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Output</h1>
           <h1 class="font-plex text-center text-dark px-4">
-A thermal printer produces small paper traces of the current state <br> a physical record you can take with you. </h1>
+ A thermal printer produces a constant stream of information.</h1>
           <p class="text-center mt-8">-----------------------------------------</p>
           <h1 class="font-plex text-center text-dark mt-8 px-4 font-bold">Intent</h1>
           <h1 class="font-plex text-center text-dark px-4">
- To turn ambient sensory input into tangible feedback, making perception visible and shareable.</h1>
+ To turn ambient sensory input into visible feedback.</h1>
           <p class="text-center mt-8">-----------------------------------------</p>
 
           <p class="text-dark font-plex text-center text-xs mt-10 mb-10">
